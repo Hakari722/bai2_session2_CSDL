@@ -1,0 +1,27 @@
+CREATE DATABASE BAITAP_DATABASE;
+USE BAITAP_DATABASE;
+
+-- CREATE TABLE CUSTOMERS (
+-- 	CustomerID INT PRIMARY KEY,
+--     FullName VARCHAR(100),
+--     Email NVARCHAR(100),  -- thêm NOT NULL và UNIQUE
+--     Age INT  			-- thiếu ràng buộc phải thêm ràng buộc CHECK
+-- );
+
+CREATE TABLE CUSTOMERS (
+    CustomerID INT PRIMARY KEY,
+    FullName VARCHAR(100),
+    Email NVARCHAR(100),
+    Age INT
+);
+
+-- Vá lỗi bằng ALTER TABLE
+
+ALTER TABLE CUSTOMERS
+MODIFY Email NVARCHAR(100) NOT NULL;
+
+ALTER TABLE CUSTOMERS
+ADD CONSTRAINT chk_age CHECK (Age >= 0);
+
+ALTER TABLE CUSTOMERS
+ADD CONSTRAINT unique_email UNIQUE (Email);
